@@ -1,0 +1,7 @@
+{
+  "name": "WF-CX-01 — completed-job flywheel",
+  "active": false,
+  "triggerEvents": ["job_closed"],
+  "steps": ["check system.kill_switch scopes all and customer_communications before every outbound preparation", "read ops.completed_jobs_for_cx", "read crm.contact_info_for_cx", "check cx.contact_suppressions before every outbound preparation", "create capped review_request and satisfaction_survey outreach_sequences", "create retention_reminder only when service_history.next_due_at exists"],
+  "constraints": { "review_request_maximum_attempts": 2, "outbound_on_suppressed_contact": "blocked", "public_review_response": "never" }
+}

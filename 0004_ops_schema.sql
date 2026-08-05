@@ -1,0 +1,8 @@
+create type ops.job_status as enum ('draft','scheduled','dispatched','in_progress','weather_hold','completed','cancelled');
+create table ops.crews (id uuid primary key default gen_random_uuid(), name text not null, capacity integer, active boolean not null default true);
+create table ops.subcontractors (id uuid primary key default gen_random_uuid(), name text not null, specialty text, rating numeric, utilization numeric, service_area text, active boolean not null default true);
+create table ops.jobs (id uuid primary key default gen_random_uuid(), estimate_id uuid not null references crm.estimates(id), assigned_crew_id uuid references ops.crews(id), assigned_subcontractor_id uuid references ops.subcontractors(id), scheduled_date date, status ops.job_status not null default 'draft', weather_hold boolean not null default false, completion_notes text, check ((assigned_crew_id is null) or (assigned_subcontractor_id is null)));
+create table ops.equipment (id uuid primary key default gen_random_uuid(), name text not null, type text, assigned_crew_id uuid references ops.crews(id), maintenance_due date);
+create table ops.work_orders (id uuid primary key default gen_random_uuid(), job_id uuid not null references ops.jobs(id), checklist jsonb not null default '[]', signed_off_by uuid references core.users(id));
+create index jobs_schedule_idx on ops.jobs(scheduled_date, status); create index jobs_estimate_idx on ops.jobs(estimate_id); create index work_orders_job_idx on ops.work_orders(job_id);
+alter table ops.crews enable row level security; alter table ops.subcontractors enable row level security; alter table ops.jobs enable row level security; alter table ops.equipment enable row level security; alter table ops.work_orders enable row level security;

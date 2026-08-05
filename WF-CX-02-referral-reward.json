@@ -1,0 +1,8 @@
+{
+  "name": "WF-CX-02 — referral and reward control",
+  "active": false,
+  "triggerEvents": ["review_received", "satisfaction_score_high", "referred_lead_qualified"],
+  "steps": ["check system.kill_switch scopes all and customer_communications before every outbound preparation", "read active typed business policies", "check referrer suppression and customer validity", "generate unique referral code", "create referral offer", "propose reward with immutable policy-version references", "request owner approval when policy threshold is exceeded", "issue only after the configured qualifying event"],
+  "governance": ["block duplicate rewards", "block unauthorized spend", "block suppressed or invalid customers"],
+  "constraints": { "customer_success_may_approve_reward": false, "public_review_response": "never" }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "WF-CEO-01 — scheduled coordination",
+  "active": false,
+  "nodes": [
+    { "name": "Daily 06:00 local", "type": "n8n-nodes-base.cron", "parameters": { "triggerTimes": [{ "mode": "custom", "cronExpression": "0 6 * * *" }] } },
+    { "name": "Weekly Monday 06:00", "type": "n8n-nodes-base.cron", "parameters": { "triggerTimes": [{ "mode": "custom", "cronExpression": "0 6 * * 1" }] } },
+    { "name": "Monthly first 06:00", "type": "n8n-nodes-base.cron", "parameters": { "triggerTimes": [{ "mode": "custom", "cronExpression": "0 6 1 * *" }] } },
+    { "name": "Check all-actions emergency stop", "type": "n8n-nodes-base.postgres", "parameters": { "operation": "executeQuery", "query": "select active from system.kill_switch where scope = 'all'" } },
+    { "name": "Refresh aggregate business state", "type": "n8n-nodes-base.postgres", "parameters": { "operation": "executeQuery", "query": "select bi.refresh_business_state()" } },
+    { "name": "Read aggregated business state", "type": "n8n-nodes-base.postgres", "parameters": { "operation": "executeQuery", "query": "select * from bi.business_state" } },
+    { "name": "Health then budget then backlog", "type": "n8n-nodes-base.code", "parameters": { "jsCode": "// Invoke packages/domain-lib/src/ceo-orchestrator.mjs. Persist only its directive, throttle, approval, summary, and run-log intents." } },
+    { "name": "Persist CEO audit", "type": "n8n-nodes-base.postgres", "parameters": { "operation": "executeQuery", "query": "insert into system.ceo_run_logs (...) values (...)" } }
+  ],
+  "connections": {},
+  "settings": { "executionOrder": "v1", "timezone": "America/New_York" },
+  "meta": { "phase": "AI CEO", "safety": "inactive until n8n receives the constrained ceo_role credential; emits no business action" }
+}

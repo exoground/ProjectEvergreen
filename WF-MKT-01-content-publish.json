@@ -1,0 +1,8 @@
+{
+  "name": "WF-MKT-01 — approved content publish",
+  "active": false,
+  "triggerEvents": ["scheduled_calendar_slot", "severe_weather_alert", "photo_consent_approved", "directive:reprioritize"],
+  "steps": ["check system.kill_switch scopes all and marketing_publishing before preparing or publishing", "read marketing.content_calendar and campaign tracking key", "verify approved calendar format or pre-approved storm template", "verify cx.approved_photo_consent_for_marketing before before/after asset retrieval", "publish through n8n credential wrapper only", "record publication status and emit marketing_opportunity_attributed metadata"],
+  "tools": ["publish_meta_post", "publish_gbp_post", "publish_blog_post"],
+  "constraints": { "raw_crm_access": "never", "raw_customer_access": "never", "paid_spend": "owner_approval_required", "negative_review_reply": "governance_blocked" }
+}

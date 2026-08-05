@@ -1,0 +1,13 @@
+{
+  "name": "WF-CEO-02 — targeted interruptions",
+  "active": false,
+  "triggerEvents": ["agent_error_critical", "budget_threshold_breached", "severe_weather_alert", "negative_review_flagged", "approval_stale"],
+  "behavior": {
+    "agent_error_critical": "targeted coordination; may throttle and routes an owner approval",
+    "budget_threshold_breached": "targeted coordination; throttles or pauses the affected scope",
+    "severe_weather_alert": "emits only typed Marketing and Operations directives",
+    "negative_review_flagged": "routes owner notification; never drafts a reply",
+    "approval_stale": "flags the next daily summary; never auto-approves"
+  },
+  "meta": { "phase": "AI CEO", "safety": "inactive; all communication occurs through events.events" }
+}

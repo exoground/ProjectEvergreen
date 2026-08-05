@@ -1,0 +1,6 @@
+[api]
+schemas = ["public", "core", "events", "crm", "ops", "marketing", "cx", "bi", "system"]
+
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false

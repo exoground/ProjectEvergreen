@@ -1,0 +1,5 @@
+create table marketing.campaigns (id uuid primary key default gen_random_uuid(), channel text not null, objective text, start_date date, end_date date, budget numeric(12,2), status text not null default 'draft');
+create table marketing.content_calendar (id uuid primary key default gen_random_uuid(), platform text not null, content_type text not null, scheduled_at timestamptz, status text not null default 'draft', draft_body text, illustrative boolean not null default false);
+create table marketing.seo_tracking (id uuid primary key default gen_random_uuid(), keyword text not null, rank integer, tracked_at timestamptz not null default now());
+create table marketing.competitor_snapshots (id uuid primary key default gen_random_uuid(), competitor_name text not null, captured_at timestamptz not null default now(), notes jsonb not null default '{}');
+alter table marketing.campaigns enable row level security; alter table marketing.content_calendar enable row level security; alter table marketing.seo_tracking enable row level security; alter table marketing.competitor_snapshots enable row level security;
